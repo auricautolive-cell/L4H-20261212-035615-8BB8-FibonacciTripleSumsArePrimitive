@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The two initial values agree, and the first step gives the weight two at index two. Partition admissibility is considered separately.",
+      "clause": "fibonacci-indexing",
+      "conclusion": "The resulting function assigns the source Fibonacci weight to every index used in the count and in the three term sum.",
+      "definitions": "The index shift gives initial values one and one from standard Fibonacci indices one and two, and preserves the usual recurrence.",
+      "dependencies": "The local function uses Mathlib’s standard natural Fibonacci sequence, with the shift visible in the frozen fragment.",
+      "hypotheses": "The published recurrence assumes exactly a nonnegative starting index and the function is defined on that entire domain.",
+      "nonvacuity": "The definition supplies positive weights at every natural index, including the positive indices used to form partitions.",
+      "quantifiers": "The recurrence applies to every nonnegative integer index, including zero, which is covered by the natural domain of the local function.",
+      "scope_and_credit": "The initial indexing convention is stated by Weinstein in the first paragraph of Section One of the cited revision.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At value zero the empty set is the only valid set, since every admissible weight is positive. This gives the paper’s count of one.",
+      "clause": "partition-count",
+      "conclusion": "The local count gives the number of all distinct index partitions of the input, in agreement with the specialization defined in Section One.",
+      "definitions": "A sorted finite set is exactly a strict list of indices. The finite sum tests the partition value, and the subtype cardinality counts each valid set once.",
+      "dependencies": "The count depends on the shifted Fibonacci weights and on Mathlib finite sets, finite sums and natural cardinality.",
+      "hypotheses": "Membership requires index at least one and total weight equal to the input. The spacing and parity conditions apply later to the Zeckendorf partition.",
+      "nonvacuity": "Every used index is bounded by its weight and that weight is at most the sum. Thus the subtype counted at each input is finite.",
+      "quantifiers": "The count is defined for every natural value. Each member of a candidate finite set is checked for a positive index.",
+      "scope_and_credit": "The admissible decompositions and the count come from Section One, including the explicit convention at zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton has no spacing comparisons. A positive input excludes the empty set because its sum is zero.",
+      "clause": "zeckendorf-spacing",
+      "conclusion": "Section Two identifies the unique partition satisfying this spacing requirement, so an existential witness with spacing refers to that unique partition.",
+      "definitions": "Adjacent spacing in the sorted set implies spacing for every ordered pair of distinct members. Conversely, the pairwise condition includes every adjacent pair.",
+      "dependencies": "The witness uses the partition predicate. Its mathematical identification with the Zeckendorf partition uses the uniqueness statement after Definition Two dot Eight.",
+      "hypotheses": "The witnessing set must already be an admissible partition, with all indices positive and their weights summing to the same input.",
+      "nonvacuity": "For each positive input the Zeckendorf existence statement provides a spaced partition, leaving simplicity as a separate condition.",
+      "quantifiers": "The spacing condition quantifies over all two members of the witnessing set in increasing order, at the positive value supplied by primitivity.",
+      "scope_and_credit": "The spacing condition comes from Weinstein’s Definitions Two dot Three and Two dot Eight, together with the following uniqueness paragraph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero has count one and is explicitly outside the search for a least positive solution. The count one is outside the definition of primitivity.",
+      "clause": "least-positive-solution",
+      "conclusion": "The comparison requires the witness to be at most every eligible competitor, which is the direction needed for a minimum.",
+      "definitions": "The witness attains the count, and the universal lower bound identifies it as the least positive solution in the natural order.",
+      "dependencies": "The witness and competition conditions use the same partition count, with existence and uniqueness of the least attained value following from natural order.",
+      "hypotheses": "The count must exceed one, and both the witness and every competitor tested for minimality must be positive and attain that count.",
+      "nonvacuity": "Section Three gives the Fibonacci value at index twice the count minus one as a positive realization of every count exceeding one.",
+      "quantifiers": "The chosen value is existentially quantified, while comparison is universal over all positive natural values with the same count.",
+      "scope_and_credit": "Weinstein defines the minimal solution in Definition Eight dot One. Section Three explicitly supplies realizability for all counts greater than one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton partition satisfies the parity condition. A partition with both even and odd indices fails it, regardless of its length.",
+      "clause": "primitive-parity",
+      "conclusion": "The final conjunct asserts a simple Zeckendorf partition of the least realization, which gives the defining condition for primitivity.",
+      "definitions": "Equality of remainders modulo two is precisely equality of parity, so the spaced witness is simple in the sense of Definition Two dot Four.",
+      "dependencies": "The parity test works with the spacing witness and with the same least solution that is constrained by the count and minimality.",
+      "hypotheses": "The value tested for simplicity is the least positive solution for a count greater than one. Its partition must satisfy admissibility and spacing.",
+      "nonvacuity": "Admissibility and positive value force at least one index in the witnessing partition, and its spacing identifies the unique Zeckendorf partition.",
+      "quantifiers": "Every pair of indices in the same witnessing spaced partition must have equal parity. The witness is taken at the least positive realization.",
+      "scope_and_credit": "Definitions Two dot Four, Two dot Nine and Eight dot One give the simplicity and primitivity conditions in Weinstein’s terminology.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index one is included and gives weights one, five and thirteen, for a count of nineteen. Index zero lies outside the conjecture.",
+      "clause": "universal-three-term-sums",
+      "conclusion": "The frozen proposition asserts that every prescribed count is primitive, testing the parity of the partition at its least positive realization.",
+      "definitions": "The arguments of the three Fibonacci weights use offsets zero, three and five in the shifted convention, and their sum is passed as a partition count.",
+      "dependencies": "The goal uses the locally defined primitivity predicate and shifted weights, with no premise about the neighboring Lucas number conjecture.",
+      "hypotheses": "The sole outer restriction is that the starting index is at least one. The required count bound is part of the primitivity predicate.",
+      "nonvacuity": "The domain contains index one and each admissible triple gives a count greater than one. Realizability alone leaves the required parity property open.",
+      "quantifiers": "One universally quantified index controls all three summands and ranges over all integers at least one, represented by positive natural numbers.",
+      "scope_and_credit": "The final sentence of Weinstein’s Remark Eight dot Two proposes this universal claim. The portal offers proof or disproof of the frozen positive proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "acebebd750014fe1e8ed52374a7a9f4e48276e0eddcfaddc1a8b3ebf0e12f772",
+  "repository": "lean4human/L4H-20261212-035615-8BB8-FibonacciTripleSumsArePrimitive",
+  "reviewer_operation": "site-review-eMsbY-m0cal-i9ZJzMpce5l8M1O68nxq20D9hto_og4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final sentence of Remark Eight dot Two gives the complete universal assertion. The six clauses cover the shifted Fibonacci sequence, the count of partitions, Zeckendorf spacing and uniqueness, the least positive solution, simplicity at that solution, and the three terms with their full index range. The hypotheses and conclusion agree with the original definitions in Sections One, Two and Eight. The earlier Lucas number and Farey sum assertions in the remark ask independent questions.",
+  "source_digest": "9006a663ac93f6986946e604426dc74c9f9f1d5b7c6d4d71452306c79bcda878",
+  "target_id": "proposition"
+}
