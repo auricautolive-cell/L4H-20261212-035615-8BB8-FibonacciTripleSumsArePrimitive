@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-035615-8BB8-FibonacciTripleSumsArePrimitive",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove that $f_i+f_{i+3}+f_{i+5}$ is $F$-primitive for every integer $i\\ge 1$.",
+          "title": "Weinstein’s conjecture on the primitivity of three-term Fibonacci sums",
+          "value": "The conjecture identifies a specific sequence of counts for which the least positive integer with that many Fibonacci partitions would have Zeckendorf indices of a single parity."
+        },
+        "zh": {
+          "statement": "证明或否证如下猜想。对每个整数 $i\\ge 1$，$f_i+f_{i+3}+f_{i+5}$ 都是 $F$-本原数。",
+          "title": "Weinstein 关于三项斐波那契数之和本原性的猜想",
+          "value": "这一猜想指明了一列具体的分拆计数。若猜想成立，具有每个指定分拆计数的最小正整数，其 Zeckendorf 分拆的各下标都具有相同的奇偶性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "F. V. Weinstein"
+        ],
+        "locator": "Section Eight, final sentence of Remark Eight dot Two.",
+        "path": "README.md",
+        "prior_credit": "F. V. Weinstein defined primitivity for Fibonacci partition counts and proposed the conjecture in the cited revision.",
+        "revision": "8894f242c722f7c89408b1601f3f5dda13e635b3",
+        "sha256": "9006a663ac93f6986946e604426dc74c9f9f1d5b7c6d4d71452306c79bcda878"
+      },
+      "state": "preparing",
+      "target_digest": "cf36eadc169998db4ae97cbdd037f691cc8b84a376bdaded4ca22ff4c96c607b"
+    }
+  }
 }
