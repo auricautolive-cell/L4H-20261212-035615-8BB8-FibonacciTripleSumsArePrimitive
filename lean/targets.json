@@ -24,6 +24,30 @@
           "value": "这一猜想指明了一列具体的分拆计数。若猜想成立，具有每个指定分拆计数的最小正整数，其 Zeckendorf 分拆的各下标都具有相同的奇偶性。"
         }
       },
+      "review": {
+        "boundary_cases": "The Fibonacci recurrence starts at index zero and index zero is excluded from partitions. The empty partition contributes once at value zero. The conjecture begins at index one, where the count is nineteen.",
+        "correspondence": {
+          "conclusion": "For each prescribed count there is a least positive integer with that count, and all indices of its Zeckendorf partition have the same parity.",
+          "correspondence": "A shift by one gives the paper’s Fibonacci indexing. Finite index sets represent the distinct summands. Pairwise spacing is equivalent to adjacent spacing after sorting, and equality of remainders modulo two encodes simplicity.",
+          "definitions": "The source uses Fibonacci values one at indices zero and one, finite partitions with distinct positive indices, the unique Zeckendorf partition, and the least positive integer attaining a prescribed count.",
+          "hypotheses": "The starting index ranges over all positive integers. The prescribed count must exceed one, and the integers tested for minimality must be positive and attain that same count.",
+          "reviewer": "site-review-eMsbY-m0cal-i9ZJzMpce5l8M1O68nxq20D9hto_og4",
+          "scope": "The target takes the positive direction of the conjecture in the last sentence of the remark. The separate Lucas number assertions and the later convex hull conjecture have their own source locations.",
+          "source_statement": "In the final sentence of Remark Eight dot Two of the thirteenth arXiv revision, Weinstein conjectures that the sums with offsets zero, three and five are primitive for every starting index at least one."
+        },
+        "dependencies": "The target imports Mathlib and defines the count, least solution and parity within the proposition. Section Two supplies the mathematical uniqueness used to identify the partition specified by the spacing condition.",
+        "domains": "Natural numbers with the displayed lower bounds cover the source’s integer domains. Partition values are nonnegative, partition indices are positive, and the minimum ranges over positive values.",
+        "evidence": {
+          "audit_sha256": "5b62fd6f3f6f27f104afa77555bff5db64447f7f1d9f8c5ccd149a0e800fab12",
+          "owner_pull_request": 1,
+          "proposal_sha256": "acebebd750014fe1e8ed52374a7a9f4e48276e0eddcfaddc1a8b3ebf0e12f772"
+        },
+        "nonvacuity": "The starting range includes one. Section Three supplies a positive realization of every count greater than one. The frozen proposition still requires simplicity of the Zeckendorf partition of the least realization.",
+        "preparer": "site-publication-8894f242c722f7c89408b1601f3f5dda13e635b3",
+        "reviewer": "site-review-eMsbY-m0cal-i9ZJzMpce5l8M1O68nxq20D9hto_og4",
+        "source_sha256": "9006a663ac93f6986946e604426dc74c9f9f1d5b7c6d4d71452306c79bcda878",
+        "target_digest": "cf36eadc169998db4ae97cbdd037f691cc8b84a376bdaded4ca22ff4c96c607b"
+      },
       "source": {
         "authors": [
           "F. V. Weinstein"
@@ -34,7 +58,7 @@
         "revision": "8894f242c722f7c89408b1601f3f5dda13e635b3",
         "sha256": "9006a663ac93f6986946e604426dc74c9f9f1d5b7c6d4d71452306c79bcda878"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cf36eadc169998db4ae97cbdd037f691cc8b84a376bdaded4ca22ff4c96c607b"
     }
   }
