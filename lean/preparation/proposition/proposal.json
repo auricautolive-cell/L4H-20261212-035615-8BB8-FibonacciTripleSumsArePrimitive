@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $f_0=f_1=1$ and $f_{j+2}=f_{j+1}+f_j$ for every integer $j\\ge 0$.",
+      "id": "fibonacci-indexing",
+      "lean_fragment": "let f (j : ℕ) : ℕ := Nat.fib (j + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each nonnegative integer $n$, let $F(n)$ count the finite sets $S$ of positive indices with $\\sum_{j\\in S} f_j=n$.",
+      "id": "partition-count",
+      "lean_fragment": "let isPartition (n : ℕ) (s : Finset ℕ) : Prop :=\n    (∀ j ∈ s, 1 ≤ j) ∧ Finset.sum s f = n\n  let partitionCount (n : ℕ) : ℕ :=\n    Nat.card {s : Finset ℕ // isPartition n s}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Zeckendorf partition of a positive integer $n$ is the unique such set in which successive indices in increasing order differ by at least two.",
+      "id": "zeckendorf-spacing",
+      "lean_fragment": "let isSimpleZeckendorf (n : ℕ) : Prop :=\n    ∃ s : Finset ℕ, isPartition n s ∧\n      (∀ a ∈ s, ∀ b ∈ s, a < b → a + 2 ≤ b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an integer $k>1$, let $m_F(k)$ be the least positive integer $n$ with $F(n)=k$.",
+      "id": "least-positive-solution",
+      "lean_fragment": "let isFPrimitive (k : ℕ) : Prop :=\n    1 < k ∧ ∃ n : ℕ, 0 < n ∧ partitionCount n = k ∧\n      (∀ m : ℕ, 0 < m → partitionCount m = k → n ≤ m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number $k$ is $F$-primitive if all indices in the Zeckendorf partition of $m_F(k)$ have the same parity.",
+      "id": "primitive-parity",
+      "lean_fragment": "(∀ a ∈ s, ∀ b ∈ s, a % 2 = b % 2)\n  let isFPrimitive (k : ℕ) : Prop :=\n    1 < k ∧ ∃ n : ℕ, 0 < n ∧ partitionCount n = k ∧\n      (∀ m : ℕ, 0 < m → partitionCount m = k → n ≤ m) ∧\n      isSimpleZeckendorf n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that $f_i+f_{i+3}+f_{i+5}$ is $F$-primitive for every integer $i\\ge 1$.",
+      "id": "universal-three-term-sums",
+      "lean_fragment": "∀ i : ℕ, 1 ≤ i → isFPrimitive (f i + f (i + 3) + f (i + 5))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8894f242c722f7c89408b1601f3f5dda13e635b3",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement fixes Weinstein’s Fibonacci indexing, counts partitions into distinct positive indices, and requires the same parity property at the least positive realization of each specified count.",
+      "credit": "F. V. Weinstein proposed the conjecture in the final sentence of Remark Eight dot Two of the thirteenth arXiv revision of Notes on Fibonacci Partitions, dated May 2018.",
+      "motivation": "The conjecture asks whether a sequence of three term Fibonacci sums always gives partition counts whose least positive realizations have Zeckendorf indices of a single parity.",
+      "statement": "Prove or disprove that $f_i+f_{i+3}+f_{i+5}$ is $F$-primitive for every integer $i\\ge 1$.",
+      "title": "Weinstein’s conjecture on the primitivity of three-term Fibonacci sums"
+    },
+    "zh": {
+      "contribution": "形式化采用 Weinstein 的斐波那契下标约定，计数使用互异正整数下标的分拆，并要求实现每个指定计数的最小正整数具有同奇偶性的 Zeckendorf 分拆下标。",
+      "credit": "F. V. Weinstein 在二〇一八年五月刊出的《斐波那契分拆札记》预印本第十三版评注八点二末句提出这项猜想，并在同一版本中定义分拆计数的本原性。",
+      "motivation": "这项猜想考察由三项斐波那契数相加得到的一列分拆计数。对每个计数，问题在于实现它的最小正整数的 Zeckendorf 分拆是否只有同一奇偶性的下标。",
+      "statement": "证明或否证如下猜想。对每个整数 $i\\ge 1$，$f_i+f_{i+3}+f_{i+5}$ 都是 $F$-本原数。",
+      "title": "Weinstein 关于三项斐波那契数之和本原性的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-035615-8BB8-FibonacciTripleSumsArePrimitive",
+  "review_scope": {
+    "boundary_cases": "The Fibonacci recurrence starts at index zero and index zero is excluded from partitions. The empty partition contributes once at value zero. The conjecture begins at index one, where the count is nineteen.",
+    "correspondence": {
+      "conclusion": "For each prescribed count there is a least positive integer with that count, and all indices of its Zeckendorf partition have the same parity.",
+      "correspondence": "A shift by one gives the paper’s Fibonacci indexing. Finite index sets represent the distinct summands. Pairwise spacing is equivalent to adjacent spacing after sorting, and equality of remainders modulo two encodes simplicity.",
+      "definitions": "The source uses Fibonacci values one at indices zero and one, finite partitions with distinct positive indices, the unique Zeckendorf partition, and the least positive integer attaining a prescribed count.",
+      "hypotheses": "The starting index ranges over all positive integers. The prescribed count must exceed one, and the integers tested for minimality must be positive and attain that same count.",
+      "reviewer": "site-review-eMsbY-m0cal-i9ZJzMpce5l8M1O68nxq20D9hto_og4",
+      "scope": "The target takes the positive direction of the conjecture in the last sentence of the remark. The separate Lucas number assertions and the later convex hull conjecture have their own source locations.",
+      "source_statement": "In the final sentence of Remark Eight dot Two of the thirteenth arXiv revision, Weinstein conjectures that the sums with offsets zero, three and five are primitive for every starting index at least one."
+    },
+    "dependencies": "The target imports Mathlib and defines the count, least solution and parity within the proposition. Section Two supplies the mathematical uniqueness used to identify the partition specified by the spacing condition.",
+    "domains": "Natural numbers with the displayed lower bounds cover the source’s integer domains. Partition values are nonnegative, partition indices are positive, and the minimum ranges over positive values.",
+    "nonvacuity": "The starting range includes one. Section Three supplies a positive realization of every count greater than one. The frozen proposition still requires simplicity of the Zeckendorf partition of the least realization.",
+    "preparer": "site-publication-8894f242c722f7c89408b1601f3f5dda13e635b3",
+    "reviewer": "site-review-eMsbY-m0cal-i9ZJzMpce5l8M1O68nxq20D9hto_og4",
+    "source_sha256": "9006a663ac93f6986946e604426dc74c9f9f1d5b7c6d4d71452306c79bcda878",
+    "target_digest": "cf36eadc169998db4ae97cbdd037f691cc8b84a376bdaded4ca22ff4c96c607b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "F. V. Weinstein"
+    ],
+    "locator": "Section Eight, final sentence of Remark Eight dot Two.",
+    "path": "README.md",
+    "prior_credit": "F. V. Weinstein defined primitivity for Fibonacci partition counts and proposed the conjecture in the cited revision.",
+    "revision": "8894f242c722f7c89408b1601f3f5dda13e635b3",
+    "sha256": "9006a663ac93f6986946e604426dc74c9f9f1d5b7c6d4d71452306c79bcda878"
+  },
+  "source_digest": "9006a663ac93f6986946e604426dc74c9f9f1d5b7c6d4d71452306c79bcda878",
+  "sources": {
+    "README.md": {
+      "sha256": "9006a663ac93f6986946e604426dc74c9f9f1d5b7c6d4d71452306c79bcda878"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let f (j : ℕ) : ℕ := Nat.fib (j + 1)\n  let isPartition (n : ℕ) (s : Finset ℕ) : Prop :=\n    (∀ j ∈ s, 1 ≤ j) ∧ Finset.sum s f = n\n  let partitionCount (n : ℕ) : ℕ :=\n    Nat.card {s : Finset ℕ // isPartition n s}\n  let isSimpleZeckendorf (n : ℕ) : Prop :=\n    ∃ s : Finset ℕ, isPartition n s ∧\n      (∀ a ∈ s, ∀ b ∈ s, a < b → a + 2 ≤ b) ∧\n      (∀ a ∈ s, ∀ b ∈ s, a % 2 = b % 2)\n  let isFPrimitive (k : ℕ) : Prop :=\n    1 < k ∧ ∃ n : ℕ, 0 < n ∧ partitionCount n = k ∧\n      (∀ m : ℕ, 0 < m → partitionCount m = k → n ≤ m) ∧\n      isSimpleZeckendorf n\n  ∀ i : ℕ, 1 ≤ i → isFPrimitive (f i + f (i + 3) + f (i + 5))\n",
+    "state": "preparing",
+    "target_digest": "cf36eadc169998db4ae97cbdd037f691cc8b84a376bdaded4ca22ff4c96c607b"
+  },
+  "target_id": "proposition"
+}
